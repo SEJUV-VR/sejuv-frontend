@@ -19,6 +19,7 @@ export function EventCard({
 	registration,
 	link,
 	layout = "vertical",
+	linkLabel,
 }: EventCardProps) {
 	const horizontal = layout === "horizontal";
 	const meta: [IconName, string][] = [
@@ -39,7 +40,7 @@ export function EventCard({
 			)}
 
 			<div
-				className={`relative aspect-3/2 bg-fundo-imagem ${horizontal ? "lg:aspect-auto lg:w-90 lg:shrink-0" : ""}`}
+				className={`relative aspect-3/2 overflow-hidden bg-fundo-imagem ${horizontal ? "lg:aspect-auto lg:w-90 lg:shrink-0" : ""}`}
 			>
 				<img
 					src={image}
@@ -84,7 +85,7 @@ export function EventCard({
 						{...link}
 						className={`${buttonClass("primary")} ${stretchedLink} self-start lg:shrink-0 lg:self-center`}
 					>
-						Inscrever-se
+						{linkLabel ?? "Inscrever-se"}
 						<Icon name="arrow-right" className="size-5" />
 					</Link>
 				) : (
@@ -92,7 +93,7 @@ export function EventCard({
 						{...link}
 						className={`${stretchedLink} mt-auto pt-2 text-texto-link-15 text-texto-marca underline underline-offset-4`}
 					>
-						Ver detalhes e inscrever-se
+						{linkLabel ?? "Ver detalhes e inscrever-se"}
 					</Link>
 				)}
 			</div>

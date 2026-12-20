@@ -1,17 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
 import { buttonClass } from "@/helpers/button";
-import { cardClass, stretchedLink } from "@/helpers/card";
-import type { AreaTheme } from "@/types/area";
+import { areaTint, cardClass, stretchedLink } from "@/helpers/card";
 import type { ProjectCardProps } from "@/types/components/card";
-
-// Header band color follows the project's area.
-const bands: Record<AreaTheme, string> = {
-	culture: "bg-fundo-chip-cultura",
-	sport: "bg-fundo-chip-esporte",
-	education: "bg-fundo-chip-educacao",
-	citizenship: "bg-fundo-chip-cidadania",
-};
 
 export function ProjectCard({
 	title,
@@ -26,7 +17,7 @@ export function ProjectCard({
 	return (
 		<article className={`${cardClass} flex flex-col`}>
 			<div
-				className={`flex items-center gap-4 px-6.5 py-5.5 text-texto-principal ${bands[theme]}`}
+				className={`flex items-center gap-4 px-6.5 py-5.5 text-texto-principal ${areaTint[theme]}`}
 			>
 				<span
 					aria-hidden="true"
