@@ -1,4 +1,4 @@
-import type { NavItem } from "@/types/navigation";
+import type { NavItem, SkipLink } from "@/types/navigation";
 
 // Same order in the header menu and the footer. `to` is checked against the real routes.
 export const mainNav = [
@@ -16,3 +16,11 @@ export const footerNav = [
 	{ label: "Contato", to: "/contato" },
 	{ label: "Acessibilidade", to: "/acessibilidade" },
 ] as const satisfies readonly NavItem[];
+
+// Targets: id="conteudo" is the <main> in routes/__root.tsx, id="menu" is the desktop nav in the Header,
+// id="rodape" is the Footer.
+export const skipLinks = [
+	{ label: "Ir para o conteúdo", href: "#conteudo", key: "1" },
+	{ label: "Ir para o menu", href: "#menu", key: "2" },
+	{ label: "Ir para o rodapé", href: "#rodape", key: "3" },
+] as const satisfies readonly SkipLink[];

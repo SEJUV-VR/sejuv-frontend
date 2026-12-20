@@ -21,10 +21,14 @@ const socials = [
 const linkClass =
 	"text-texto-corpo-15 underline underline-offset-4 transition-colors lg:whitespace-nowrap hover:text-texto-destaque";
 
-// id="rodape" is the target of the header's "skip to footer" link.
+// id="rodape" is the target of the header's "skip to footer" link and of Alt+3 (tabIndex -1 lets the script focus it).
 export function Footer() {
 	return (
-		<footer id="rodape" className="bg-fundo-marca text-texto-inverso">
+		<footer
+			id="rodape"
+			tabIndex={-1}
+			className="bg-fundo-marca text-texto-inverso focus:outline-hidden"
+		>
 			<div className="mx-auto max-w-site px-5 py-12 md:px-8 lg:px-5 lg:py-14">
 				<div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
 					<div className="flex max-w-xs flex-col gap-4">
