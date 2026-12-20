@@ -16,6 +16,9 @@
 		"noEmit": true,
 		"jsx": "react-jsx",
 
+		/* Path alias: "@/components/Button" -> "src/components/Button". Keep in sync with vite.config.ts */
+		"paths": { "@/*": ["./src/*"] },
+
 		/* Linting */
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
