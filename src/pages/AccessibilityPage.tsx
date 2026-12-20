@@ -73,8 +73,9 @@ function ShortcutsPanel() {
 }
 
 // A test bench: the buttons only change the sample box below them, never the rest of the page
-// (the real ones are in the header bar). The box gets the same data-contrast attribute as <html>,
-// and `zoom` scales its text and spacing like the root font size does for the whole site.
+// (the real ones are in the header bar). The frame has a fixed size and gets the same
+// data-contrast attribute as <html>; `zoom` scales only what is inside it (text and spacing, like
+// the root font size does for the whole site), so the frame never changes size.
 function TryPanel() {
 	const [fontStep, setFontStep] = useState(0);
 	const [highContrast, setHighContrast] = useState(false);
@@ -111,22 +112,28 @@ function TryPanel() {
 			</div>
 			<div
 				data-contrast={highContrast ? "high" : undefined}
-				style={{ zoom: percent / 100 }}
-				className="mt-5 flex min-h-80 flex-1 flex-col items-start justify-center rounded-card border border-borda-card bg-fundo-pagina p-6 text-texto-principal sm:p-8 lg:min-h-96"
+				className="mt-5 flex min-h-125 flex-col justify-center rounded-card border border-borda-card bg-fundo-pagina p-6 text-texto-principal sm:p-8"
 			>
-				<p className="font-titulo text-titulo-card-25">Juventude é movimento</p>
-				<p className="mt-1 text-texto-lead-17">
-					Este é um texto de exemplo. Use os botões acima para ver como a
-					leitura fica no site.
-				</p>
-				{/* Does nothing: it is here to show how a button looks in each setting. */}
-				{/* h-auto!: at 150% on a phone the label wraps, so the fixed height of buttonClass would cut it */}
-				<Button
-					variant="primary"
-					className="mt-6 h-auto! min-h-12 py-2 text-center"
+				<div
+					style={{ zoom: percent / 100 }}
+					className="flex flex-col items-start"
 				>
-					Botão de exemplo
-				</Button>
+					<p className="font-titulo text-titulo-card-25">
+						Juventude é movimento
+					</p>
+					<p className="mt-1 text-texto-lead-17">
+						Este é um texto de exemplo. Use os botões acima para ver como a
+						leitura fica no site.
+					</p>
+					{/* Does nothing: it is here to show how a button looks in each setting. */}
+					{/* h-auto!: at 150% on a phone the label wraps, so the fixed height of buttonClass would cut it */}
+					<Button
+						variant="primary"
+						className="mt-6 h-auto! min-h-12 py-2 text-center"
+					>
+						Botão de exemplo
+					</Button>
+				</div>
 			</div>
 			<p
 				aria-live="polite"
