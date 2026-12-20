@@ -12,8 +12,13 @@
 	--radius-bloco: 1.5rem;
 	--radius-imagem: 1.75rem;
 	--radius-pilula: 9999px;
+	/* Small controls (accessibility bar buttons). Not in the Figma radii list: confirm with design. */
+	--radius-controle: 0.5rem;
 
 	/* Widths: max-w-site (1240 px container) and max-w-leitura (body text, 880 px) */
 	--container-site: 77.5rem;
 	--container-leitura: 55rem;
+
+	/* Cards are flat and only get this shadow on hover. Values are a guess: the Figma effect is not readable here, confirm with design. */
+	--shadow-elevacao: 0 12px 28px rgb(14 58 62 / 0.14);
 }

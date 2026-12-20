@@ -5,3 +5,5 @@
 @import "./theme/typography.css";
 @import "./theme/sizes.css";
 @import "./theme/base.css";
+@import "./theme/motion.css";
+@import "./theme/high-contrast.css";

@@ -54,6 +54,10 @@
 	--color-texto-chip-educacao: var(--amarelo-900);
 	--color-texto-chip-cidadania: var(--cinza-700);
 
+	/* Hover states: not in the Figma guide yet, confirm with design */
+	--color-fundo-acao-hover: var(--laranja-700);
+	--color-fundo-atencao-hover: var(--amarelo-100);
+
 	--color-borda-card: var(--areia-100);
 	--color-borda-campo: var(--cinza-300);
 	--color-borda-marca: var(--teal-700);

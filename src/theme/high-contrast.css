@@ -1,0 +1,40 @@
+/* High contrast ("Alto contraste" in the header): the same semantic tokens with black, white and
+   yellow values. useAccessibility sets data-contrast="high" on <html>. Not in the Figma: this is a
+   proposal, confirm the palette with design. Every text/background pair below is above 7:1. */
+:root[data-contrast="high"] {
+	--color-fundo-pagina: #ffffff;
+	--color-fundo-superficie: #ffffff;
+	--color-fundo-marca: #1a1a1a;
+	--color-fundo-marca-escuro: #000000;
+	--color-fundo-destaque: #ffd100;
+	--color-fundo-acao: #8a0000;
+	--color-fundo-atencao: #ffd100;
+	--color-fundo-decorativo: #000000;
+	--color-fundo-imagem: #cccccc;
+	--color-fundo-chip-cultura: #e6e6e6;
+	--color-fundo-chip-esporte: #e6e6e6;
+	--color-fundo-chip-educacao: #e6e6e6;
+	--color-fundo-chip-cidadania: #e6e6e6;
+
+	--color-texto-principal: #000000;
+	--color-texto-marca: #000000;
+	--color-texto-secundario: #1a1a1a;
+	--color-texto-inverso: #ffffff;
+	--color-texto-sobre-acao: #ffffff;
+	--color-texto-eyebrow: #8a0000;
+	--color-texto-destaque: #ffd100;
+	--color-texto-atencao: #ffd100;
+	--color-texto-chip-cultura: #000000;
+	--color-texto-chip-educacao: #000000;
+	--color-texto-chip-cidadania: #000000;
+
+	--color-fundo-acao-hover: #5c0000;
+	--color-fundo-atencao-hover: #fff3a3;
+
+	--color-borda-card: #000000;
+	--color-borda-campo: #000000;
+	--color-borda-marca: #000000;
+	--color-borda-inversa: #ffffff;
+	/* Magenta is the one color that keeps 3:1 against both white and black. */
+	--color-borda-foco: #d100d1;
+}

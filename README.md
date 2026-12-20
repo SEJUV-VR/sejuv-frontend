@@ -31,16 +31,19 @@ src/
   routes/          routing only: one file per URL, each just points to a page
   pages/           the page components: HomePage, NewsPage, NewsDetailPage...
   components/      shared UI: Button, Card, Header, Footer...
+  hooks/           React hooks and browser helpers: useAccessibility, libras
   services/        calls to sejuv-backend; api.ts is the shared fetch client
   types/           TypeScript interfaces: News, Event, Project (API shapes)
   assets/
-    icons/         SVG icons exported from Figma
-    images/        photos exported from Figma
+    icons/         SVG icons (stroke = currentColor) and the typed index.ts
+    images/        logo.svg and photos/ (JPG)
   theme/           Tailwind tokens from the Figma style guide
     colors.css       color primitives + semantic color tokens
     typography.css   fonts + text styles
     sizes.css        spacing, radii, container widths
     base.css         body, headings, keyboard focus ring
+    motion.css       transition speed, animations, reduced motion
+    high-contrast.css  the "Alto contraste" colors
   index.css        Tailwind import + theme imports (no styles of its own)
   env.d.ts         types for the VITE_* environment variables
   main.tsx         app entry, creates the router
@@ -49,7 +52,6 @@ src/
 
 Git does not track empty folders, so a folder only appears in the repo when it gets its first file. Follow this layout when it does. Add these only when the need shows up:
 
-- `hooks/`: when a custom hook is shared by 2 or more pages
 - `components/<feature>/` (for example `components/news/`): when a page type has 3 or more components used only by it
 
 How the layers connect:
@@ -92,8 +94,13 @@ URLs are in Portuguese, because they are content for the public. Code is in Engl
 | `conjuvevr.tsx`                            | `/conjuvevr`                          |
 | `contato.tsx`                              | `/contato`                            |
 | `acessibilidade.tsx`                       | `/acessibilidade`                     |
+| `dev/components.tsx`                       | `/dev/components` (development only)  |
+
+Any URL that does not exist shows `pages/NotFoundPage.tsx` (the 404 page), set once as `defaultNotFoundComponent` in `main.tsx`. It is a full-screen page: `routes/__root.tsx` leaves the header and footer out of a 404. To send someone there from a route, `throw notFound()` (for example when a `$slug` matches no item).
 
 `$slug` is the variable part of the URL: the page reads it with `Route.useParams()` to know which item to show. Creating, renaming or deleting a file in `routes/` updates `routeTree.gen.ts` by itself (with `pnpm dev` or `pnpm build`).
+
+`/dev/components` shows every base component next to the Figma. It only exists in the `development` mode (`pnpm dev`): in a normal build the URL is a 404 and the page is left out of the bundle. Put any other developer-only route under `routes/dev/` with the same check (`import.meta.env.MODE === "development"`).
 
 ## Styling
 
@@ -103,6 +110,12 @@ All styles come from Tailwind classes. The theme replaces Tailwind's defaults, s
 - Text styles: `Título/H2 46` becomes `text-titulo-h2-46`. Font family and uppercase are separate classes: `font-titulo`, `uppercase`.
 - Widths: `max-w-site` (1240 px container) and `max-w-leitura` (880 px reading width).
 - Repeated UI becomes a component in `components/`, not a CSS class.
+- Header and footer are already in the layout (`routes/__root.tsx`), so every page has them (the 404 is the exception). The layout also provides the only `<main id="conteudo">` (the header's "skip to content" link points to it): a page component must not render its own `<main>`, use a `<section>` or `<div>`. The footer sticks to the bottom on short pages. The footer's Instagram and Facebook links are placeholders.
+- Header accessibility bar (`hooks/useAccessibility.ts`): **A−/A+** scale the page by changing the root font size (87.5% to 150%), which is why sizes are in `rem`; **Alto contraste** sets `data-contrast="high"` on `<html>`, and `theme/high-contrast.css` swaps the color tokens (every pair is at least 7:1; the palette is not in the Figma, confirm with design). Both are saved in `localStorage` and also apply to the 404. **Libras** loads the government's VLibras widget (`hooks/libras.ts`) from `vlibras.gov.br` on the first click. The same buttons are in the mobile menu, because a bigger font switches the header to the mobile layout. Media queries ignore the root font size, so the header switches layout with container queries (`@container`, `@5xl:`): use the same in any new component that must reflow when the font grows.
+- Motion (`theme/motion.css`): every `transition-*` class runs 220 ms with an ease-out curve, so hovers fade in. Keep hover effects subtle (a faint tint, not a solid fill). Users who ask their system for less motion get no animation.
+- Cards (`EventCard`, `NewsCard`, `ProjectCard`, `StatCard`): flat with a thin border, a shadow only on hover. Pass the destination as `link={{ to, params }}`: the link stretches over the whole card, so the card is one click target (`cardStyles.ts`).
+- Icons: `<Icon name="arrow-right" className="size-5" />`. The icon takes the text color, so color it with `text-*`. Names are typed (a typo is a TypeScript error). To add one, put the `.svg` (24 px grid, `stroke="currentColor"`) in `assets/icons/`, then import it and add its name in `assets/icons/index.ts`.
+- Buttons are clickable and show a pointer cursor (`not-allowed` when disabled), set once in `theme/base.css`. Interactive components have a hover state; hover colors (`*-hover` tokens in `theme/colors.css`) are not in the Figma yet, so confirm them with design.
 - Do not write raw hex values or `w-[327px]` style arbitrary values. If a value is missing, add it to `theme/` first.
 
 ## Conventions

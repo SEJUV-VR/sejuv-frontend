@@ -17,6 +17,7 @@ import { Route as JuventudeEmDadosRouteImport } from './routes/juventude-em-dado
 import { Route as QuemSomosRouteImport } from './routes/quem-somos'
 import { Route as AgendaIndexRouteImport } from './routes/agenda/index'
 import { Route as AgendaSlugRouteImport } from './routes/agenda/$slug'
+import { Route as DevComponentsRouteImport } from './routes/dev/components'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias/index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias/$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos/index'
@@ -62,6 +63,11 @@ const AgendaSlugRoute = AgendaSlugRouteImport.update({
   path: '/agenda/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevComponentsRoute = DevComponentsRouteImport.update({
+  id: '/dev/components',
+  path: '/dev/components',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
   id: '/noticias/',
   path: '/noticias/',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/juventude-em-dados': typeof JuventudeEmDadosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/agenda/$slug': typeof AgendaSlugRoute
+  '/dev/components': typeof DevComponentsRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/agenda/': typeof AgendaIndexRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/juventude-em-dados': typeof JuventudeEmDadosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/agenda/$slug': typeof AgendaSlugRoute
+  '/dev/components': typeof DevComponentsRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/agenda': typeof AgendaIndexRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/juventude-em-dados': typeof JuventudeEmDadosRoute
   '/quem-somos': typeof QuemSomosRoute
   '/agenda/$slug': typeof AgendaSlugRoute
+  '/dev/components': typeof DevComponentsRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/projetos/$slug': typeof ProjetosSlugRoute
   '/agenda/': typeof AgendaIndexRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/juventude-em-dados'
     | '/quem-somos'
     | '/agenda/$slug'
+    | '/dev/components'
     | '/noticias/$slug'
     | '/projetos/$slug'
     | '/agenda/'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/juventude-em-dados'
     | '/quem-somos'
     | '/agenda/$slug'
+    | '/dev/components'
     | '/noticias/$slug'
     | '/projetos/$slug'
     | '/agenda'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/juventude-em-dados'
     | '/quem-somos'
     | '/agenda/$slug'
+    | '/dev/components'
     | '/noticias/$slug'
     | '/projetos/$slug'
     | '/agenda/'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   JuventudeEmDadosRoute: typeof JuventudeEmDadosRoute
   QuemSomosRoute: typeof QuemSomosRoute
   AgendaSlugRoute: typeof AgendaSlugRoute
+  DevComponentsRoute: typeof DevComponentsRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
   ProjetosSlugRoute: typeof ProjetosSlugRoute
   AgendaIndexRoute: typeof AgendaIndexRoute
@@ -244,6 +257,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgendaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dev/components': {
+      id: '/dev/components'
+      path: '/dev/components'
+      fullPath: '/dev/components'
+      preLoaderRoute: typeof DevComponentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/noticias/': {
       id: '/noticias/'
       path: '/noticias'
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   JuventudeEmDadosRoute: JuventudeEmDadosRoute,
   QuemSomosRoute: QuemSomosRoute,
   AgendaSlugRoute: AgendaSlugRoute,
+  DevComponentsRoute: DevComponentsRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
   ProjetosSlugRoute: ProjetosSlugRoute,
   AgendaIndexRoute: AgendaIndexRoute,

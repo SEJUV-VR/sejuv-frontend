@@ -13,6 +13,17 @@
 		font-family: var(--font-titulo);
 	}
 
+	/* Tailwind v4 resets buttons to the default cursor: clickable things look clickable */
+	button:not(:disabled),
+	select:not(:disabled),
+	summary {
+		cursor: pointer;
+	}
+
+	:disabled {
+		cursor: not-allowed;
+	}
+
 	/* Keyboard focus ring: 3 px yellow, 3 px offset */
 	:focus-visible {
 		outline: 3px solid var(--color-borda-foco);
