@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { buttonClass } from "@/components/Button";
-import { cardClass, stretchedLink } from "@/components/cardStyles";
 import { Icon } from "@/components/Icon";
+import { buttonClass } from "@/helpers/button";
+import { cardClass, stretchedLink } from "@/helpers/card";
 import type { AreaTheme } from "@/types/area";
 import type { ProjectCardProps } from "@/types/components/card";
 

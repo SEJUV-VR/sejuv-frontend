@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { buttonClass } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { Tag } from "@/components/Tag";
+import { buttonClass } from "@/helpers/button";
 
 // Shown for any URL that does not exist (set as defaultNotFoundComponent in main.tsx).
 // The root layout leaves the header and footer out of a 404 (and wraps it in the <main>),

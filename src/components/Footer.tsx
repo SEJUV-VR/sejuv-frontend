@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/Icon";
-import { iconButtonClass } from "@/components/IconButton";
 import { Logo } from "@/components/Logo";
 import { footerNav } from "@/components/navigation";
+import { iconButtonClass } from "@/helpers/button";
 
 // shortcut: placeholder addresses, replace with the real SEJUV accounts.
 const socials = [

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { IconName } from "@/assets/icons";
-import { buttonClass } from "@/components/Button";
-import { cardClass, stretchedLink } from "@/components/cardStyles";
 import { Icon } from "@/components/Icon";
 import { Tag } from "@/components/Tag";
+import { buttonClass } from "@/helpers/button";
+import { cardClass, stretchedLink } from "@/helpers/card";
 import type { EventCardProps } from "@/types/components/card";
 
 export function EventCard({

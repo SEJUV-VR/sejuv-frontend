@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { buttonClass } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { mainNav } from "@/components/navigation";
-import { openLibras } from "@/hooks/libras";
+import { buttonClass } from "@/helpers/button";
+import { openLibras } from "@/helpers/libras";
 import { useAccessibility } from "@/hooks/useAccessibility";
 
 // Skip links (no accessKey: it clashes with screen reader shortcuts, so the Figma "[1]" hints are left out).
