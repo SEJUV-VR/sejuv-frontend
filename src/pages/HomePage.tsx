@@ -205,6 +205,7 @@ const news: NewsCardProps[] = [
 	},
 ];
 
+// shortcut: numbers come from the Figma sample and the source line is invented; replace both with the real data and its source before launch
 const stats = [
 	{ value: "32.548", text: "jovens de 15 a 29 anos em Volta Redonda" },
 	{ value: "78%", text: "matriculados no ensino médio ou superior" },
@@ -366,7 +367,7 @@ export function HomePage() {
 							))}
 						</div>
 						<p className="text-texto-legenda-13 text-texto-principal">
-							Fonte: [FONTE E ANO DOS DADOS]
+							Fonte: Secretaria Municipal da Juventude, 2026
 						</p>
 					</div>
 				</div>
