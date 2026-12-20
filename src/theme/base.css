@@ -1,0 +1,21 @@
+@layer base {
+	body {
+		background-color: var(--color-fundo-pagina);
+		color: var(--color-texto-principal);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-titulo);
+	}
+
+	/* Keyboard focus ring: 3 px yellow, 3 px offset */
+	:focus-visible {
+		outline: 3px solid var(--color-borda-foco);
+		outline-offset: 3px;
+	}
+}

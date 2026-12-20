@@ -1,0 +1,62 @@
+/* Figma "Primitivos" collection. Kept out of @theme on purpose so they never
+   become classes: screens use only the semantic tokens below. */
+:root {
+	--teal-700: #155257;
+	--teal-900: #0e3a3e;
+	--laranja-100: #fbe3d6;
+	--laranja-500: #e7612b;
+	--laranja-600: #c94e1c;
+	--laranja-700: #b8461a;
+	--laranja-900: #9a3a10;
+	--menta-100: #d3f5ee;
+	--menta-300: #6ddec7;
+	--amarelo-100: #fff0b0;
+	--amarelo-400: #ffd100;
+	--amarelo-900: #5c4700;
+	--areia-100: #ece5cf;
+	--areia-200: #e9e2cc;
+	--cinza-300: #c9d6d2;
+	--cinza-400: #9fb3b4;
+	--cinza-600: #4a5d5f;
+	--cinza-700: #3f4f51;
+	--creme-50: #fefaed;
+	--branco: #ffffff;
+}
+
+@theme {
+	/* Drop Tailwind's default colors: only the style guide's apply. */
+	--color-*: initial;
+
+	/* Figma "Tokens" collection. fundo/pagina becomes bg-fundo-pagina, texto/marca becomes text-texto-marca. */
+	--color-fundo-pagina: var(--creme-50);
+	--color-fundo-superficie: var(--branco);
+	--color-fundo-marca: var(--teal-700);
+	--color-fundo-marca-escuro: var(--teal-900);
+	--color-fundo-destaque: var(--menta-300);
+	--color-fundo-acao: var(--laranja-600);
+	--color-fundo-atencao: var(--amarelo-400);
+	--color-fundo-decorativo: var(--laranja-500);
+	--color-fundo-imagem: var(--cinza-300);
+	--color-fundo-chip-cultura: var(--laranja-100);
+	--color-fundo-chip-esporte: var(--menta-100);
+	--color-fundo-chip-educacao: var(--amarelo-100);
+	--color-fundo-chip-cidadania: var(--areia-200);
+
+	--color-texto-principal: var(--teal-900);
+	--color-texto-marca: var(--teal-700);
+	--color-texto-secundario: var(--cinza-600);
+	--color-texto-inverso: var(--creme-50);
+	--color-texto-sobre-acao: var(--branco);
+	--color-texto-eyebrow: var(--laranja-700);
+	--color-texto-destaque: var(--menta-300);
+	--color-texto-atencao: var(--amarelo-400);
+	--color-texto-chip-cultura: var(--laranja-900);
+	--color-texto-chip-educacao: var(--amarelo-900);
+	--color-texto-chip-cidadania: var(--cinza-700);
+
+	--color-borda-card: var(--areia-100);
+	--color-borda-campo: var(--cinza-300);
+	--color-borda-marca: var(--teal-700);
+	--color-borda-inversa: var(--creme-50);
+	--color-borda-foco: var(--amarelo-400);
+}

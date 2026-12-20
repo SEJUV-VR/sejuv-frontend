@@ -1,0 +1,19 @@
+@theme {
+	/* Drop Tailwind's default radii: only the style guide's apply. */
+	--radius-*: initial;
+
+	/* Spacing: 4 px base (p-1 = 4 px, p-6 = 24 px, p-24 = 96 px). Tailwind's default, made explicit. */
+	--spacing: 0.25rem;
+
+	/* Radii: raio/card becomes rounded-card */
+	--radius-campo: 0.875rem;
+	--radius-icone: 1rem;
+	--radius-card: 1.375rem;
+	--radius-bloco: 1.5rem;
+	--radius-imagem: 1.75rem;
+	--radius-pilula: 9999px;
+
+	/* Widths: max-w-site (1240 px container) and max-w-leitura (body text, 880 px) */
+	--container-site: 77.5rem;
+	--container-leitura: 55rem;
+}
