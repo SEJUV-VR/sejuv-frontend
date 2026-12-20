@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcessibilidadeRouteImport } from './routes/acessibilidade'
+import { Route as ConjuvevrRouteImport } from './routes/conjuvevr'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as JuventudeEmDadosRouteImport } from './routes/juventude-em-dados'
+import { Route as QuemSomosRouteImport } from './routes/quem-somos'
+import { Route as AgendaIndexRouteImport } from './routes/agenda/index'
+import { Route as AgendaSlugRouteImport } from './routes/agenda/$slug'
+import { Route as NoticiasIndexRouteImport } from './routes/noticias/index'
+import { Route as NoticiasSlugRouteImport } from './routes/noticias/$slug'
+import { Route as ProjetosIndexRouteImport } from './routes/projetos/index'
+import { Route as ProjetosSlugRouteImport } from './routes/projetos/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcessibilidadeRoute = AcessibilidadeRouteImport.update({
+  id: '/acessibilidade',
+  path: '/acessibilidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConjuvevrRoute = ConjuvevrRouteImport.update({
+  id: '/conjuvevr',
+  path: '/conjuvevr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JuventudeEmDadosRoute = JuventudeEmDadosRouteImport.update({
+  id: '/juventude-em-dados',
+  path: '/juventude-em-dados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuemSomosRoute = QuemSomosRouteImport.update({
+  id: '/quem-somos',
+  path: '/quem-somos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendaIndexRoute = AgendaIndexRouteImport.update({
+  id: '/agenda/',
+  path: '/agenda/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendaSlugRoute = AgendaSlugRouteImport.update({
+  id: '/agenda/$slug',
+  path: '/agenda/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
+  id: '/noticias/',
+  path: '/noticias/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoticiasSlugRoute = NoticiasSlugRouteImport.update({
+  id: '/noticias/$slug',
+  path: '/noticias/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
+  id: '/projetos/',
+  path: '/projetos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
+  id: '/projetos/$slug',
+  path: '/projetos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acessibilidade': typeof AcessibilidadeRoute
+  '/conjuvevr': typeof ConjuvevrRoute
+  '/contato': typeof ContatoRoute
+  '/juventude-em-dados': typeof JuventudeEmDadosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/agenda/$slug': typeof AgendaSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/projetos/$slug': typeof ProjetosSlugRoute
+  '/agenda/': typeof AgendaIndexRoute
+  '/noticias/': typeof NoticiasIndexRoute
+  '/projetos/': typeof ProjetosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acessibilidade': typeof AcessibilidadeRoute
+  '/conjuvevr': typeof ConjuvevrRoute
+  '/contato': typeof ContatoRoute
+  '/juventude-em-dados': typeof JuventudeEmDadosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/agenda/$slug': typeof AgendaSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/projetos/$slug': typeof ProjetosSlugRoute
+  '/agenda': typeof AgendaIndexRoute
+  '/noticias': typeof NoticiasIndexRoute
+  '/projetos': typeof ProjetosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acessibilidade': typeof AcessibilidadeRoute
+  '/conjuvevr': typeof ConjuvevrRoute
+  '/contato': typeof ContatoRoute
+  '/juventude-em-dados': typeof JuventudeEmDadosRoute
+  '/quem-somos': typeof QuemSomosRoute
+  '/agenda/$slug': typeof AgendaSlugRoute
+  '/noticias/$slug': typeof NoticiasSlugRoute
+  '/projetos/$slug': typeof ProjetosSlugRoute
+  '/agenda/': typeof AgendaIndexRoute
+  '/noticias/': typeof NoticiasIndexRoute
+  '/projetos/': typeof ProjetosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acessibilidade'
+    | '/conjuvevr'
+    | '/contato'
+    | '/juventude-em-dados'
+    | '/quem-somos'
+    | '/agenda/$slug'
+    | '/noticias/$slug'
+    | '/projetos/$slug'
+    | '/agenda/'
+    | '/noticias/'
+    | '/projetos/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/acessibilidade'
+    | '/conjuvevr'
+    | '/contato'
+    | '/juventude-em-dados'
+    | '/quem-somos'
+    | '/agenda/$slug'
+    | '/noticias/$slug'
+    | '/projetos/$slug'
+    | '/agenda'
+    | '/noticias'
+    | '/projetos'
+  id:
+    | '__root__'
+    | '/'
+    | '/acessibilidade'
+    | '/conjuvevr'
+    | '/contato'
+    | '/juventude-em-dados'
+    | '/quem-somos'
+    | '/agenda/$slug'
+    | '/noticias/$slug'
+    | '/projetos/$slug'
+    | '/agenda/'
+    | '/noticias/'
+    | '/projetos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcessibilidadeRoute: typeof AcessibilidadeRoute
+  ConjuvevrRoute: typeof ConjuvevrRoute
+  ContatoRoute: typeof ContatoRoute
+  JuventudeEmDadosRoute: typeof JuventudeEmDadosRoute
+  QuemSomosRoute: typeof QuemSomosRoute
+  AgendaSlugRoute: typeof AgendaSlugRoute
+  NoticiasSlugRoute: typeof NoticiasSlugRoute
+  ProjetosSlugRoute: typeof ProjetosSlugRoute
+  AgendaIndexRoute: typeof AgendaIndexRoute
+  NoticiasIndexRoute: typeof NoticiasIndexRoute
+  ProjetosIndexRoute: typeof ProjetosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acessibilidade': {
+      id: '/acessibilidade'
+      path: '/acessibilidade'
+      fullPath: '/acessibilidade'
+      preLoaderRoute: typeof AcessibilidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conjuvevr': {
+      id: '/conjuvevr'
+      path: '/conjuvevr'
+      fullPath: '/conjuvevr'
+      preLoaderRoute: typeof ConjuvevrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/juventude-em-dados': {
+      id: '/juventude-em-dados'
+      path: '/juventude-em-dados'
+      fullPath: '/juventude-em-dados'
+      preLoaderRoute: typeof JuventudeEmDadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quem-somos': {
+      id: '/quem-somos'
+      path: '/quem-somos'
+      fullPath: '/quem-somos'
+      preLoaderRoute: typeof QuemSomosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agenda/': {
+      id: '/agenda/'
+      path: '/agenda'
+      fullPath: '/agenda/'
+      preLoaderRoute: typeof AgendaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agenda/$slug': {
+      id: '/agenda/$slug'
+      path: '/agenda/$slug'
+      fullPath: '/agenda/$slug'
+      preLoaderRoute: typeof AgendaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias/': {
+      id: '/noticias/'
+      path: '/noticias'
+      fullPath: '/noticias/'
+      preLoaderRoute: typeof NoticiasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noticias/$slug': {
+      id: '/noticias/$slug'
+      path: '/noticias/$slug'
+      fullPath: '/noticias/$slug'
+      preLoaderRoute: typeof NoticiasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/': {
+      id: '/projetos/'
+      path: '/projetos'
+      fullPath: '/projetos/'
+      preLoaderRoute: typeof ProjetosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos/$slug': {
+      id: '/projetos/$slug'
+      path: '/projetos/$slug'
+      fullPath: '/projetos/$slug'
+      preLoaderRoute: typeof ProjetosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcessibilidadeRoute: AcessibilidadeRoute,
+  ConjuvevrRoute: ConjuvevrRoute,
+  ContatoRoute: ContatoRoute,
+  JuventudeEmDadosRoute: JuventudeEmDadosRoute,
+  QuemSomosRoute: QuemSomosRoute,
+  AgendaSlugRoute: AgendaSlugRoute,
+  NoticiasSlugRoute: NoticiasSlugRoute,
+  ProjetosSlugRoute: ProjetosSlugRoute,
+  AgendaIndexRoute: AgendaIndexRoute,
+  NoticiasIndexRoute: NoticiasIndexRoute,
+  ProjetosIndexRoute: ProjetosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
