@@ -1,9 +1,4 @@
-import type { ReactNode } from "react";
-
-interface StatCardProps {
-	value: string;
-	children: ReactNode;
-}
+import type { StatCardProps } from "@/types/components/card";
 
 // One number and what it means. Not a link, so it has no hover state.
 export function StatCard({ value, children }: StatCardProps) {

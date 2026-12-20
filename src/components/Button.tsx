@@ -1,9 +1,5 @@
-import type { ButtonHTMLAttributes } from "react";
-import type { IconName } from "@/assets/icons";
 import { Icon } from "@/components/Icon";
-
-export type ButtonVariant =
-	"primary" | "secondary" | "outline" | "outline-light" | "highlight" | "light";
+import type { ButtonProps, ButtonVariant } from "@/types/components/button";
 
 const variants: Record<ButtonVariant, string> = {
 	primary:
@@ -23,11 +19,6 @@ const variants: Record<ButtonVariant, string> = {
 // Also use this on links: <Link to="/agenda" className={buttonClass("primary")}>
 export function buttonClass(variant: ButtonVariant = "primary") {
 	return `inline-flex h-12 items-center justify-center gap-2 rounded-pilula px-6 text-texto-botao-16 transition-colors disabled:opacity-50 ${variants[variant]}`;
-}
-
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-	variant?: ButtonVariant;
-	icon?: IconName;
 }
 
 export function Button({

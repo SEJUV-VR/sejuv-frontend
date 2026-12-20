@@ -1,9 +1,9 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
-import type { IconName } from "@/assets/icons";
+import { Link } from "@tanstack/react-router";
 import { buttonClass } from "@/components/Button";
 import { cardClass, stretchedLink } from "@/components/cardStyles";
 import { Icon } from "@/components/Icon";
-import type { AreaTheme } from "@/components/Tag";
+import type { AreaTheme } from "@/types/area";
+import type { ProjectCardProps } from "@/types/components/card";
 
 // Header band color follows the project's area.
 const bands: Record<AreaTheme, string> = {
@@ -12,17 +12,6 @@ const bands: Record<AreaTheme, string> = {
 	education: "bg-fundo-chip-educacao",
 	citizenship: "bg-fundo-chip-cidadania",
 };
-
-interface ProjectCardProps {
-	title: string;
-	subtitle: string;
-	description: string;
-	audience: string;
-	enrollment: string;
-	theme: AreaTheme;
-	icon: IconName;
-	link: LinkProps;
-}
 
 export function ProjectCard({
 	title,

@@ -1,12 +1,5 @@
-import type { ReactNode } from "react";
-import type { IconName } from "@/assets/icons";
 import { Icon } from "@/components/Icon";
-
-// The four areas that also color cards (project header, etc.).
-export type AreaTheme = "culture" | "sport" | "education" | "citizenship";
-
-export type TagTheme =
-	"culture" | "sport" | "education" | "citizenship" | "conjuvevr" | "highlight";
+import type { TagProps, TagSize, TagTheme } from "@/types/components/tag";
 
 const themes: Record<TagTheme, string> = {
 	culture: "bg-fundo-chip-cultura text-texto-chip-cultura",
@@ -17,18 +10,10 @@ const themes: Record<TagTheme, string> = {
 	highlight: "bg-fundo-acao text-texto-sobre-acao",
 };
 
-// sm = lists, md = top of inner pages
-const sizes = {
+const sizes: Record<TagSize, string> = {
 	sm: "px-3 py-1 text-etiqueta-chip-12",
 	md: "px-3.5 py-1.25 text-etiqueta-chip-13",
 };
-
-interface TagProps {
-	theme: TagTheme;
-	size?: keyof typeof sizes;
-	icon?: IconName;
-	children: ReactNode;
-}
 
 export function Tag({ theme, size = "sm", icon, children }: TagProps) {
 	return (

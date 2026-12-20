@@ -1,20 +1,12 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { buttonClass } from "@/components/Button";
 import { cardClass, stretchedLink } from "@/components/cardStyles";
 import { Icon } from "@/components/Icon";
-import { Tag, type TagTheme } from "@/components/Tag";
-
-interface NewsCardProps {
-	title: string;
-	// Shown as written ("6 de outubro de 2026"); dateTime is the same day as YYYY-MM-DD.
-	date: string;
-	dateTime: string;
-	theme: TagTheme;
-	themeLabel: string;
-	image: string;
-	imageAlt: string;
-	link: LinkProps;
-}
+import { Tag } from "@/components/Tag";
+import type {
+	FeaturedNewsCardProps,
+	NewsCardProps,
+} from "@/types/components/card";
 
 // List item of the Notícias page.
 export function NewsCard({
@@ -53,14 +45,6 @@ export function NewsCard({
 			</div>
 		</article>
 	);
-}
-
-interface FeaturedNewsCardProps {
-	title: string;
-	excerpt: string;
-	image: string;
-	imageAlt: string;
-	link: LinkProps;
 }
 
 // Big card at the top of the Notícias page.

@@ -1,7 +1,7 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-
-export type IconButtonVariant =
-	"light" | "highlight" | "outline-light" | "white";
+import type {
+	IconButtonProps,
+	IconButtonVariant,
+} from "@/types/components/button";
 
 const variants: Record<IconButtonVariant, string> = {
 	light:
@@ -17,13 +17,6 @@ const variants: Record<IconButtonVariant, string> = {
 // Also use this on links: <a className={iconButtonClass("light")}>
 export function iconButtonClass(variant: IconButtonVariant = "light") {
 	return `inline-flex size-12 items-center justify-center rounded-full transition-colors disabled:opacity-50 ${variants[variant]}`;
-}
-
-interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-	variant?: IconButtonVariant;
-	// Required: an icon alone has no text for screen readers.
-	"aria-label": string;
-	children: ReactNode;
 }
 
 export function IconButton({

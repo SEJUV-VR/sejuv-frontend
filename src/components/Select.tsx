@@ -1,22 +1,6 @@
-import { type SelectHTMLAttributes, useState } from "react";
+import { useState } from "react";
 import { Icon } from "@/components/Icon";
-
-interface SelectOption {
-	value: string;
-	label: string;
-	// Color of the dot shown while this option is selected, e.g. "bg-fundo-acao".
-	dotClassName?: string;
-}
-
-interface SelectProps
-	extends Omit<
-		SelectHTMLAttributes<HTMLSelectElement>,
-		"children" | "value" | "defaultValue"
-	> {
-	options: SelectOption[];
-	value?: string;
-	defaultValue?: string;
-}
+import type { SelectProps } from "@/types/components/form";
 
 // Native <select> underneath: keyboard and screen readers work for free.
 export function Select({

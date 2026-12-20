@@ -1,6 +1,4 @@
-import type { LinkProps } from "@tanstack/react-router";
-
-type NavItem = { label: string; to: LinkProps["to"] };
+import type { NavItem } from "@/types/navigation";
 
 // Same order in the header menu and the footer. `to` is checked against the real routes.
 export const mainNav = [

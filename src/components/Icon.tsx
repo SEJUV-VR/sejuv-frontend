@@ -1,10 +1,5 @@
-import { type IconName, icons } from "@/assets/icons";
-
-interface IconProps {
-	name: IconName;
-	// Sets the size (default 24 px, the icon's own grid).
-	className?: string;
-}
+import { icons } from "@/assets/icons";
+import type { IconProps } from "@/types/components/icon";
 
 // Decorative: the text or aria-label next to it carries the meaning.
 // Drawn as a CSS mask, so it takes the current text color (bg-current).

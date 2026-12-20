@@ -14,7 +14,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Select } from "@/components/Select";
 import { StatCard } from "@/components/StatCard";
 import { Step } from "@/components/Step";
-import { Tag, type TagTheme } from "@/components/Tag";
+import { Tag } from "@/components/Tag";
+import type { TagTheme } from "@/types/components/tag";
 
 const tags: [TagTheme, string][] = [
 	["culture", "Cultura"],

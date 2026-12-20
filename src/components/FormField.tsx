@@ -1,9 +1,5 @@
-import { type InputHTMLAttributes, useId } from "react";
-
-interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
-	// Always visible above the field: a placeholder is never the label.
-	label: string;
-}
+import { useId } from "react";
+import type { FormFieldProps } from "@/types/components/form";
 
 export function FormField({
 	label,

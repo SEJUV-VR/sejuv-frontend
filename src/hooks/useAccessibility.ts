@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import type { AccessibilitySettings } from "@/types/accessibility";
 
 // Header accessibility bar. Font size and high contrast live on <html>, so every page gets them,
 // the 404 (which has no header) included. The choice is saved in localStorage.
@@ -7,14 +8,9 @@ const MIN_STEP = -1;
 const MAX_STEP = 4;
 const STEP_PERCENT = 12.5; // 87.5% ... 150% of the browser's font size
 
-interface Settings {
-	fontStep: number;
-	highContrast: boolean;
-}
-
 const clamp = (step: number) => Math.min(MAX_STEP, Math.max(MIN_STEP, step));
 
-function load(): Settings {
+function load(): AccessibilitySettings {
 	try {
 		const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
 		return {
@@ -39,7 +35,7 @@ function apply() {
 // Runs when the module is imported, before React renders: no flash of the default look.
 apply();
 
-function change(patch: Partial<Settings>) {
+function change(patch: Partial<AccessibilitySettings>) {
 	settings = { ...settings, ...patch };
 	try {
 		localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));

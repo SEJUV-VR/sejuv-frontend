@@ -33,7 +33,7 @@ src/
   components/      shared UI: Button, Card, Header, Footer...
   hooks/           React hooks and browser helpers: useAccessibility, libras
   services/        calls to sejuv-backend; api.ts is the shared fetch client
-  types/           TypeScript interfaces: News, Event, Project (API shapes)
+  types/           every interface and type, one file per subject (see below)
   assets/
     icons/         SVG icons (stroke = currentColor) and the typed index.ts
     images/        logo.svg and photos/ (JPG)
@@ -59,7 +59,10 @@ How the layers connect:
 - A route file only declares the URL and points to a page: `createFileRoute("/noticias")({ component: NewsPage })`. Params, search validation and data loading also belong here.
 - A page in `pages/` composes components from `components/` and holds the page content. It does not repeat styling that a component already owns.
 - Files in `services/` hold the calls for one subject (`news.ts` with `getNews()`), built on `api()` from `services/api.ts`. Pages and routes call these functions; they never call `fetch` directly.
-- Files in `types/` are named after the data, one per subject (`news.ts`, `event.ts`). Use `interface` for object shapes and `type` for unions. Write them from the real `sejuv-backend` responses, not from guesses.
+- Every named `interface` and `type` lives in `types/`, never inside the component or hook that uses it (the code imports it with `import type`). Use `interface` for object shapes and `type` for unions. Inline one-off shapes such as `{ asLink?: boolean }` on a private helper may stay in place.
+  - `types/*.ts`: data shared by the whole app, named after the subject: `area.ts`, `navigation.ts`, `accessibility.ts`. The API shapes (`news.ts`, `event.ts`, `project.ts`) go here too: write them from the real `sejuv-backend` responses, not from guesses.
+  - `types/components/*.ts`: variants and props of the UI components, one file per family: `button.ts` (Button, IconButton), `card.ts` (the four cards), `form.ts` (FormField, Select), `icon.ts`, `step.ts`, `tag.ts`. A new component adds its `XProps` to the file of its family, or to a new file.
+  - Two stay where they are on purpose: `IconName` in `assets/icons/index.ts` (it is `keyof typeof icons`, so it must sit next to that object) and `ImportMetaEnv` in `env.d.ts` (Vite's global declaration).
 
 ## Backend
 

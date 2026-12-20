@@ -1,26 +1,10 @@
-import { Link, type LinkProps } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import type { IconName } from "@/assets/icons";
 import { buttonClass } from "@/components/Button";
 import { cardClass, stretchedLink } from "@/components/cardStyles";
 import { Icon } from "@/components/Icon";
-import { type AreaTheme, Tag } from "@/components/Tag";
-
-interface EventCardProps {
-	title: string;
-	day: string;
-	month: string;
-	theme: AreaTheme;
-	themeLabel: string;
-	image: string;
-	imageAlt: string;
-	location: string;
-	time: string;
-	registration: string;
-	link: LinkProps;
-	// vertical = grid on the home page, horizontal = list on the Agenda
-	// (the horizontal card stacks like the vertical one below the lg breakpoint)
-	layout?: "vertical" | "horizontal";
-}
+import { Tag } from "@/components/Tag";
+import type { EventCardProps } from "@/types/components/card";
 
 export function EventCard({
 	title,

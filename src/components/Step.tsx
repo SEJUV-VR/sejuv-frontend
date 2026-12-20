@@ -1,6 +1,5 @@
-import type { ReactNode } from "react";
+import type { StepBackground, StepProps } from "@/types/components/step";
 
-// dark = on teal, light = on mint or cream
 const backgrounds = {
 	dark: {
 		title: "text-texto-inverso",
@@ -12,16 +11,7 @@ const backgrounds = {
 		text: "text-texto-secundario",
 		line: "bg-borda-marca/20",
 	},
-};
-
-interface StepProps {
-	number: number;
-	title: string;
-	children: ReactNode;
-	background?: keyof typeof backgrounds;
-	// The last step of a list has no connector.
-	last?: boolean;
-}
+} satisfies Record<StepBackground, unknown>;
 
 // Always stacked: render inside an <ol>.
 export function Step({
