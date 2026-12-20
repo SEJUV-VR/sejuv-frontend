@@ -1,7 +1,8 @@
 /* High contrast ("Alto contraste" in the header): the same semantic tokens with black, white and
-   yellow values. useAccessibility sets data-contrast="high" on <html>. Not in the Figma: this is a
-   proposal, confirm the palette with design. Every text/background pair below is above 7:1. */
-:root[data-contrast="high"] {
+   yellow values. useAccessibility sets data-contrast="high" on <html>; the "Experimente" block of
+   the Acessibilidade page sets it on its sample box only. Not in the Figma: this is a proposal,
+   confirm the palette with design. Every text/background pair below is above 7:1. */
+[data-contrast="high"] {
 	--color-fundo-pagina: #ffffff;
 	--color-fundo-superficie: #ffffff;
 	--color-fundo-marca: #1a1a1a;

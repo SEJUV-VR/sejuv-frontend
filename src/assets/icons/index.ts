@@ -38,6 +38,8 @@ import shareFacebook from "./share-facebook.svg";
 import shareWhatsapp from "./share-whatsapp.svg";
 import signLanguage from "./sign-language.svg";
 import star from "./star.svg";
+import textSize from "./text-size.svg";
+import touch from "./touch.svg";
 import view from "./view.svg";
 import work from "./work.svg";
 
@@ -83,6 +85,8 @@ export const icons = {
 	"share-whatsapp": shareWhatsapp,
 	"sign-language": signLanguage,
 	star,
+	"text-size": textSize,
+	touch,
 	view,
 	work,
 };

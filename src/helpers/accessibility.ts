@@ -8,6 +8,9 @@ const STEP_PERCENT = 12.5; // 87.5% ... 150% of the browser's font size
 export const clampStep = (step: number) =>
 	Math.min(MAX_STEP, Math.max(MIN_STEP, step));
 
+// 100 = the size the browser is set to
+export const fontPercent = (step: number) => 100 + step * STEP_PERCENT;
+
 // localStorage can hold anything (old versions, edits by hand): every field is checked.
 export function loadSettings(): AccessibilitySettings {
 	try {
@@ -34,7 +37,7 @@ export function saveSettings(settings: AccessibilitySettings) {
 // Font size and high contrast live on <html>, so every page gets them, the 404 included.
 export function applySettings(settings: AccessibilitySettings) {
 	const root = document.documentElement;
-	root.style.fontSize = `${100 + settings.fontStep * STEP_PERCENT}%`;
+	root.style.fontSize = `${fontPercent(settings.fontStep)}%`;
 	if (settings.highContrast) root.dataset.contrast = "high";
 	else root.removeAttribute("data-contrast");
 }
