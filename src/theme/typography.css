@@ -1,0 +1,89 @@
+@theme {
+	/* Drop Tailwind's default text sizes: only the style guide's apply. */
+	--text-*: initial;
+
+	/* Fonts */
+	--font-sans: "Poppins", sans-serif;
+	--font-titulo: "Baloo 2", sans-serif;
+
+	/* Text styles: "Título/H2 46" becomes text-titulo-h2-46. In rem so text follows the user's zoom.
+	   Font family (font-titulo) and uppercase go as separate classes. */
+	--text-titulo-hero-64: 4rem;
+	--text-titulo-hero-64--line-height: calc(65.5 / 64);
+	--text-titulo-hero-64--letter-spacing: -0.01em;
+	--text-titulo-hero-64--font-weight: 800;
+	--text-titulo-h1-60: 3.75rem;
+	--text-titulo-h1-60--line-height: calc(61 / 60);
+	--text-titulo-h1-60--font-weight: 800;
+	--text-titulo-numero-48: 3rem;
+	--text-titulo-numero-48--line-height: 1;
+	--text-titulo-numero-48--font-weight: 800;
+	--text-titulo-h2-46: 2.875rem;
+	--text-titulo-h2-46--line-height: calc(48.5 / 46);
+	--text-titulo-h2-46--font-weight: 800;
+	--text-titulo-h2-42: 2.625rem;
+	--text-titulo-h2-42--line-height: calc(45.5 / 42);
+	--text-titulo-h2-42--font-weight: 800;
+	--text-titulo-h2-40: 2.5rem;
+	--text-titulo-h2-40--line-height: calc(43 / 40);
+	--text-titulo-h2-40--font-weight: 800;
+	--text-titulo-h3-32: 2rem;
+	--text-titulo-h3-32--line-height: calc(35 / 32);
+	--text-titulo-h3-32--font-weight: 800;
+	--text-titulo-h3-30: 1.875rem;
+	--text-titulo-h3-30--line-height: calc(33 / 30);
+	--text-titulo-h3-30--font-weight: 800;
+	--text-titulo-card-25: 1.5625rem;
+	--text-titulo-card-25--line-height: calc(29 / 25);
+	--text-titulo-card-25--font-weight: 700;
+	--text-titulo-card-22: 1.375rem;
+	--text-titulo-card-22--line-height: calc(25.5 / 22);
+	--text-titulo-card-22--font-weight: 700;
+	--text-titulo-card-21: 1.3125rem;
+	--text-titulo-card-21--line-height: calc(26.5 / 21);
+	--text-titulo-card-21--font-weight: 700;
+	--text-numero-passo-22: 1.375rem;
+	--text-numero-passo-22--line-height: 1;
+	--text-numero-passo-22--font-weight: 800;
+	--text-marca-sejuv-34: 2.125rem;
+	--text-marca-sejuv-34--line-height: 1;
+	--text-marca-sejuv-34--letter-spacing: 0.01em;
+	--text-marca-sejuv-34--font-weight: 800;
+	--text-marca-subtitulo-10: 0.625rem;
+	--text-marca-subtitulo-10--line-height: 1;
+	--text-marca-subtitulo-10--letter-spacing: 0.22em;
+	--text-marca-subtitulo-10--font-weight: 600;
+	--text-texto-lead-18: 1.125rem;
+	--text-texto-lead-18--line-height: calc(29 / 18);
+	--text-texto-lead-17: 1.0625rem;
+	--text-texto-lead-17--line-height: calc(27 / 17);
+	--text-texto-corpo-16: 1rem;
+	--text-texto-corpo-16--line-height: calc(25.5 / 16);
+	--text-texto-corpo-15: 0.9375rem;
+	--text-texto-corpo-15--line-height: calc(24 / 15);
+	--text-texto-pequeno-14: 0.875rem;
+	--text-texto-pequeno-14--line-height: calc(22.5 / 14);
+	--text-texto-legenda-13: 0.8125rem;
+	--text-texto-legenda-13--line-height: calc(21 / 13);
+	--text-texto-titulo-passo-17: 1.0625rem;
+	--text-texto-titulo-passo-17--line-height: calc(22 / 17);
+	--text-texto-titulo-passo-17--font-weight: 700;
+	--text-texto-botao-16: 1rem;
+	--text-texto-botao-16--line-height: calc(25.5 / 16);
+	--text-texto-botao-16--font-weight: 600;
+	--text-texto-link-15: 0.9375rem;
+	--text-texto-link-15--line-height: calc(24 / 15);
+	--text-texto-link-15--font-weight: 600;
+	--text-etiqueta-sobretitulo-14: 0.875rem;
+	--text-etiqueta-sobretitulo-14--line-height: calc(22.5 / 14);
+	--text-etiqueta-sobretitulo-14--letter-spacing: 0.1em;
+	--text-etiqueta-sobretitulo-14--font-weight: 600;
+	--text-etiqueta-chip-13: 0.8125rem;
+	--text-etiqueta-chip-13--line-height: calc(21 / 13);
+	--text-etiqueta-chip-13--letter-spacing: 0.06em;
+	--text-etiqueta-chip-13--font-weight: 600;
+	--text-etiqueta-chip-12: 0.75rem;
+	--text-etiqueta-chip-12--line-height: calc(19 / 12);
+	--text-etiqueta-chip-12--letter-spacing: 0.06em;
+	--text-etiqueta-chip-12--font-weight: 600;
+}
