@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AboutPage } from "@/pages/AboutPage";
 
 export const Route = createFileRoute("/quem-somos")({
-	component: RouteComponent,
+	component: AboutPage,
 });
-
-function RouteComponent() {
-	return <div>Hello "/quem-somos"!</div>;
-}

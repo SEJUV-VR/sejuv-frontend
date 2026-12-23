@@ -179,6 +179,11 @@ export function ComponentsPreviewPage() {
 						placeholder="Como você quer ser chamado(a)"
 						className="w-90"
 					/>
+					<FormField label="Assunto" required as="select" className="w-90">
+						<option value="">Escolha um assunto</option>
+						<option>Dúvida</option>
+					</FormField>
+					<FormField label="Mensagem" as="textarea" className="w-90" />
 					<Select
 						aria-label="Filtrar por área"
 						options={[
@@ -327,6 +332,20 @@ export function ComponentsPreviewPage() {
 					</StatCard>
 					<StatCard value="+52%">
 						de crescimento em projetos de qualificação profissional
+					</StatCard>
+				</div>
+			</Section>
+
+			<Section
+				title="Cartão de estatística (fundo escuro)"
+				className="bg-fundo-marca text-texto-inverso"
+			>
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					<StatCard tone="dark" value="2025">
+						ano em que a secretaria começou a funcionar
+					</StatCard>
+					<StatCard tone="dark" value="15 a 29">
+						anos: a idade de quem a SEJUV atende
 					</StatCard>
 				</div>
 			</Section>
