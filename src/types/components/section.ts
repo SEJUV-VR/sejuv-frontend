@@ -23,7 +23,7 @@ export interface Crumb {
 export interface PageHeaderProps {
 	crumbs: Crumb[];
 	// The h1 of the page.
-	title: string;
+	title: ReactNode;
 	// Yellow line under the title ("Secretaria Municipal da Juventude").
 	subtitle?: string;
 	description?: string;

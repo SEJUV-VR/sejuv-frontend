@@ -41,7 +41,7 @@ const areas = [
 		title: "Participação",
 		text: "Apoio ao ConjuveVR, o conselho onde os jovens propõem e acompanham as políticas públicas.",
 		icon: "group",
-		theme: "conjuvevr",
+		theme: "teal",
 	},
 ] as const;
 

@@ -179,6 +179,11 @@ export function ComponentsPreviewPage() {
 						placeholder="Como você quer ser chamado(a)"
 						className="w-90"
 					/>
+					<FormField label="Assunto" required as="select" className="w-90">
+						<option value="">Escolha um assunto</option>
+						<option>Dúvida</option>
+					</FormField>
+					<FormField label="Mensagem" as="textarea" className="w-90" />
 					<Select
 						aria-label="Filtrar por área"
 						options={[

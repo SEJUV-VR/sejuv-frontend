@@ -1,8 +1,14 @@
-import type { InputHTMLAttributes, SelectHTMLAttributes } from "react";
+import type {
+	InputHTMLAttributes,
+	ReactNode,
+	SelectHTMLAttributes,
+} from "react";
 
 export interface FormFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 	// Always visible above the field: a placeholder is never the label.
-	label: string;
+	label: ReactNode;
+	// "select" takes its <option>s as children. For a filter use the Select component.
+	as?: "input" | "select" | "textarea";
 }
 
 export interface SelectOption {

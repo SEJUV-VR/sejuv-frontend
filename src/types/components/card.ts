@@ -2,7 +2,7 @@ import type { LinkProps } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import type { IconName } from "@/assets/icons";
 import type { AreaTheme } from "@/types/area";
-import type { IconBadgeSize } from "@/types/components/icon";
+import type { IconBadgeProps, IconBadgeSize } from "@/types/components/icon";
 import type { TagTheme } from "@/types/components/tag";
 
 // vertical = grid on the home page, horizontal = list on the Agenda
@@ -91,7 +91,7 @@ export interface InfoRowCardProps {
 	title: string;
 	children: ReactNode;
 	size?: IconBadgeSize;
-	theme?: AreaTheme;
+	theme?: IconBadgeProps["theme"];
 	// One of the two makes the card clickable: `link` for a page, `href` for a file, tel: or mailto:.
 	link?: LinkProps;
 	href?: string;

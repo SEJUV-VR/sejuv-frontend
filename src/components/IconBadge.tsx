@@ -10,7 +10,7 @@ const sizes = {
 
 const tints = {
 	...areaTint,
-	conjuvevr: "bg-fundo-marca",
+	teal: "bg-fundo-marca",
 	current: "bg-current/15",
 };
 
@@ -22,7 +22,7 @@ export function IconBadge({
 	iconClassName,
 }: IconBadgeProps) {
 	const iconColor =
-		theme === "conjuvevr" ? "text-texto-destaque" : "text-texto-principal";
+		theme === "teal" ? "text-texto-destaque" : "text-texto-principal";
 
 	return (
 		<span

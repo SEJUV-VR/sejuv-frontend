@@ -13,8 +13,8 @@ export type IconBadgeSize = "md" | "sm";
 export interface IconBadgeProps {
 	icon: IconName;
 	// "current": a tint of the text color, for cards with a colored fill.
-	// "conjuvevr": the teal of the ConjuveVR tag, for what is about the council.
-	theme?: AreaTheme | "conjuvevr" | "current";
+	// "teal": the brand color, for what belongs to no area (ConjuveVR, the e-mail of Contato).
+	theme?: AreaTheme | "teal" | "current";
 	size?: IconBadgeSize;
 	// Overrides the icon size (default: 28 px in md, 24 px in sm).
 	iconClassName?: string;
