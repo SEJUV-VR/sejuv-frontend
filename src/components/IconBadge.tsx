@@ -8,7 +8,11 @@ const sizes = {
 	sm: { box: "size-12", icon: "size-6" },
 } satisfies Record<IconBadgeSize, { box: string; icon: string }>;
 
-const tints = { ...areaTint, current: "bg-current/15" };
+const tints = {
+	...areaTint,
+	conjuvevr: "bg-fundo-marca",
+	current: "bg-current/15",
+};
 
 // Round icon holder at the start of most cards. Decorative: the card's text carries the meaning.
 export function IconBadge({
@@ -17,10 +21,13 @@ export function IconBadge({
 	size = "md",
 	iconClassName,
 }: IconBadgeProps) {
+	const iconColor =
+		theme === "conjuvevr" ? "text-texto-destaque" : "text-texto-principal";
+
 	return (
 		<span
 			aria-hidden="true"
-			className={`grid shrink-0 place-items-center rounded-full ${theme === "current" ? "" : "text-texto-principal"} ${sizes[size].box} ${tints[theme]}`}
+			className={`grid shrink-0 place-items-center rounded-full ${theme === "current" ? "" : iconColor} ${sizes[size].box} ${tints[theme]}`}
 		>
 			<Icon name={icon} className={iconClassName ?? sizes[size].icon} />
 		</span>

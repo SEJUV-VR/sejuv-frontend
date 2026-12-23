@@ -57,9 +57,13 @@ export interface ProjectCardProps {
 	link: LinkProps;
 }
 
+// light = white card, dark = translucent card for the teal band
+export type StatCardTone = "light" | "dark";
+
 export interface StatCardProps {
 	value: string;
 	children: ReactNode;
+	tone?: StatCardTone;
 }
 
 // Fill of the quick access card: laranja, amarelo, menta or teal of the palette.

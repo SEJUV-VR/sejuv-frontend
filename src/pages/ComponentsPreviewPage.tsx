@@ -331,6 +331,20 @@ export function ComponentsPreviewPage() {
 				</div>
 			</Section>
 
+			<Section
+				title="Cartão de estatística (fundo escuro)"
+				className="bg-fundo-marca text-texto-inverso"
+			>
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					<StatCard tone="dark" value="2025">
+						ano em que a secretaria começou a funcionar
+					</StatCard>
+					<StatCard tone="dark" value="15 a 29">
+						anos: a idade de quem a SEJUV atende
+					</StatCard>
+				</div>
+			</Section>
+
 			<Section title="Cartão de acesso rápido" className="bg-fundo-pagina">
 				<div className="flex flex-col gap-6">
 					<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
