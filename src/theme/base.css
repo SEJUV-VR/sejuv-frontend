@@ -13,6 +13,17 @@
 		font-family: var(--font-titulo);
 	}
 
+	/* Last resort for big text on small phones: a word wider than its box breaks instead of leaking out */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6,
+	p {
+		overflow-wrap: anywhere;
+	}
+
 	/* Tailwind v4 resets buttons to the default cursor: clickable things look clickable */
 	button:not(:disabled),
 	select:not(:disabled),

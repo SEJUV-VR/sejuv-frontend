@@ -43,7 +43,7 @@ function ShortcutsPanel() {
 				<caption className="sr-only">Atalhos de teclado do site</caption>
 				<thead>
 					<tr className="border-b border-borda-card">
-						<th scope="col" className="w-3/5 pb-3 font-semibold">
+						<th scope="col" className="pb-3 font-semibold">
 							Para ir até
 						</th>
 						<th scope="col" className="pb-3 font-semibold">
@@ -57,7 +57,7 @@ function ShortcutsPanel() {
 							<th scope="row" className="py-3 pr-2 font-normal">
 								{label}
 							</th>
-							<td className="whitespace-nowrap py-3">
+							<td className="py-3 @xs/site:whitespace-nowrap">
 								<Kbd>Alt</Kbd> + <Kbd>{key}</Kbd>
 							</td>
 						</tr>
@@ -126,11 +126,7 @@ function TryPanel() {
 						leitura fica no site.
 					</p>
 					{/* Does nothing: it is here to show how a button looks in each setting. */}
-					{/* h-auto!: at 150% on a phone the label wraps, so the fixed height of buttonClass would cut it */}
-					<Button
-						variant="primary"
-						className="mt-6 h-auto! min-h-12 py-2 text-center"
-					>
+					<Button variant="primary" className="mt-6">
 						Botão de exemplo
 					</Button>
 				</div>

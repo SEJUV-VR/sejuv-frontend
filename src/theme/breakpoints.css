@@ -1,0 +1,17 @@
+/* sm:, md:, lg: and xl: measure the page (#root) in rem instead of the window: media queries ignore
+   the font size set by the A-/A+ buttons, so big text stayed squeezed in the desktop layout. */
+@theme {
+	--breakpoint-*: initial;
+}
+
+#root {
+	container: site / inline-size;
+}
+
+@custom-variant max-lg (@container site (width < 64rem));
+@custom-variant max-md (@container site (width < 48rem));
+@custom-variant sm (@container site (width >= 40rem));
+@custom-variant md (@container site (width >= 48rem));
+@custom-variant lg (@container site (width >= 64rem));
+/* 79 and not 80: the container leaves the scrollbar out, and 1280 px windows must still count as xl */
+@custom-variant xl (@container site (width >= 79rem));

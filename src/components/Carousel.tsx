@@ -4,10 +4,12 @@ import { IconButton } from "@/components/IconButton";
 import type { CarouselProps } from "@/types/components/carousel";
 
 const SLIDE_MS = 6000;
+const SWIPE_PX = 50; // a shorter drag puts the photo back
 
 // Photo carousel of the home page, drawn for a dark (teal) background. Style guide / WCAG 2.2.2:
 // it has a pause button, it stops while the keyboard focus is on it, and it starts paused for
 // people who asked their system for less motion. A mouse click does not stop it.
+// The photo can also be dragged sideways, with a finger or the mouse.
 export function Carousel({ label, slides }: CarouselProps) {
 	const count = slides.length;
 	const [index, setIndex] = useState(0);
@@ -15,19 +17,31 @@ export function Carousel({ label, slides }: CarouselProps) {
 		() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
 	);
 	const [focused, setFocused] = useState(false);
+	const [drag, setDrag] = useState<{ startX: number; x: number } | null>(null);
+	const dragging = drag !== null;
+	const offset = drag ? drag.x - drag.startX : 0;
 
 	// `index` is a dependency so a manual change restarts the countdown.
 	// biome-ignore lint/correctness/useExhaustiveDependencies: see above
 	useEffect(() => {
-		if (!playing || focused) return;
+		if (!playing || focused || dragging) return;
 		const timer = setInterval(
 			() => setIndex((current) => (current + 1) % count),
 			SLIDE_MS,
 		);
 		return () => clearInterval(timer);
-	}, [playing, focused, count, index]);
+	}, [playing, focused, dragging, count, index]);
 
 	const go = (to: number) => setIndex((to + count) % count);
+
+	// While dragging, the photo follows the pointer and the next (or previous) one comes in beside it.
+	const side = offset < 0 ? 1 : -1;
+	const neighbor = offset === 0 ? -1 : (index + side + count) % count;
+	function slideTransform(i: number) {
+		if (i === index) return `translateX(${offset}px)`;
+		if (i === neighbor) return `translateX(calc(${side * 100}% + ${offset}px))`;
+		return "translateX(0px)";
+	}
 
 	return (
 		<section
@@ -42,7 +56,26 @@ export function Carousel({ label, slides }: CarouselProps) {
 		>
 			<div
 				aria-live={playing ? "off" : "polite"}
-				className="grid aspect-4/3 overflow-hidden rounded-imagem bg-fundo-imagem"
+				// pan-y and pinch-zoom stay with the browser: only sideways drags are ours
+				className="grid aspect-4/3 cursor-grab touch-pan-y touch-pinch-zoom overflow-hidden rounded-imagem bg-fundo-imagem select-none active:cursor-grabbing"
+				onPointerDown={(event) => {
+					if (!event.isPrimary || event.button !== 0) return;
+					event.currentTarget.setPointerCapture(event.pointerId);
+					setDrag({ startX: event.clientX, x: event.clientX });
+				}}
+				onPointerMove={(event) => {
+					const x = event.clientX;
+					if (event.isPrimary)
+						setDrag((current) => current && { ...current, x });
+				}}
+				onPointerUp={(event) => {
+					if (!drag || !event.isPrimary) return;
+					const moved = event.clientX - drag.startX;
+					if (Math.abs(moved) > SWIPE_PX) go(index - Math.sign(moved));
+					setDrag(null);
+				}}
+				// The browser took the gesture over to scroll the page
+				onPointerCancel={() => setDrag(null)}
 			>
 				{slides.map((slide, i) => (
 					// biome-ignore lint/a11y/useSemanticElements: ARIA carousel pattern: each slide is a group, and fieldset is for form controls
@@ -52,11 +85,13 @@ export function Carousel({ label, slides }: CarouselProps) {
 						aria-roledescription="slide"
 						aria-label={`${i + 1} de ${count}`}
 						aria-hidden={i !== index}
-						className={`relative col-start-1 row-start-1 transition-opacity duration-500 ${i === index ? "opacity-100" : "opacity-0"}`}
+						style={{ transform: slideTransform(i) }}
+						className={`relative col-start-1 row-start-1 ${dragging ? "" : "transition duration-500"} ${i === index ? "z-1" : ""} ${i === index || i === neighbor ? "opacity-100" : "opacity-0"}`}
 					>
 						<img
 							src={slide.image}
 							alt={slide.imageAlt}
+							draggable={false}
 							loading={i === 0 ? "eager" : "lazy"}
 							className="size-full object-cover"
 						/>
@@ -71,7 +106,7 @@ export function Carousel({ label, slides }: CarouselProps) {
 			</div>
 
 			<div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-				<div className="-ml-2 flex">
+				<div className="-ml-2 flex max-w-full">
 					{slides.map((slide, i) => (
 						<button
 							key={slide.image}

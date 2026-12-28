@@ -7,7 +7,8 @@
 	--font-titulo: "Baloo 2", sans-serif;
 
 	/* Text styles: "Título/H2 46" becomes text-titulo-h2-46. In rem so text follows the user's zoom.
-	   Font family (font-titulo) and uppercase go as separate classes. */
+	   Font family (font-titulo) and uppercase go as separate classes.
+	   min(..., cqi): on a phone with A+ at 130%, a long word ("Acessibilidade") must still fit the line. */
 	--text-titulo-hero-64: 4rem;
 	--text-titulo-hero-64--line-height: calc(65.5 / 64);
 	--text-titulo-hero-64--letter-spacing: -0.01em;
@@ -18,13 +19,13 @@
 	--text-titulo-numero-48: 3rem;
 	--text-titulo-numero-48--line-height: 1;
 	--text-titulo-numero-48--font-weight: 800;
-	--text-titulo-h2-46: 2.875rem;
+	--text-titulo-h2-46: min(2.875rem, 14cqi);
 	--text-titulo-h2-46--line-height: calc(48.5 / 46);
 	--text-titulo-h2-46--font-weight: 800;
 	--text-titulo-h2-42: 2.625rem;
 	--text-titulo-h2-42--line-height: calc(45.5 / 42);
 	--text-titulo-h2-42--font-weight: 800;
-	--text-titulo-h2-40: 2.5rem;
+	--text-titulo-h2-40: min(2.5rem, 11.5cqi);
 	--text-titulo-h2-40--line-height: calc(43 / 40);
 	--text-titulo-h2-40--font-weight: 800;
 	--text-titulo-h3-32: 2rem;
@@ -33,7 +34,7 @@
 	--text-titulo-h3-30: 1.875rem;
 	--text-titulo-h3-30--line-height: calc(33 / 30);
 	--text-titulo-h3-30--font-weight: 800;
-	--text-titulo-card-25: 1.5625rem;
+	--text-titulo-card-25: min(1.5625rem, 9cqi);
 	--text-titulo-card-25--line-height: calc(29 / 25);
 	--text-titulo-card-25--font-weight: 700;
 	--text-titulo-card-22: 1.375rem;
