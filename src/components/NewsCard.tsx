@@ -21,12 +21,12 @@ export function NewsCard({
 }: NewsCardProps) {
 	return (
 		<article className={`${cardClass} flex flex-col md:flex-row`}>
-			<div className="aspect-3/2 overflow-hidden bg-fundo-imagem md:aspect-auto md:min-h-60 md:w-90 md:shrink-0">
+			<div className="relative aspect-3/2 overflow-hidden bg-fundo-imagem md:aspect-auto md:min-h-45 md:w-60 md:shrink-0 lg:min-h-60 lg:w-90">
 				<img
 					src={image}
 					alt={imageAlt}
 					loading="lazy"
-					className="size-full object-cover"
+					className="absolute inset-0 size-full object-cover"
 				/>
 			</div>
 			<div className="flex flex-1 flex-col items-start gap-3 p-6 md:justify-center md:px-7">

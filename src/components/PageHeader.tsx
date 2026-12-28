@@ -3,7 +3,7 @@ import { container } from "@/helpers/layout";
 import type { PageHeaderProps } from "@/types/components/section";
 
 // Teal band that opens every inner page: breadcrumb, the h1 and a short text. It continues the
-// header above it, so it has no top edge. With a `photo` the band splits in two on desktop.
+// header above it, so it has no top edge. With a `photo` or an `aside` the band splits in two on desktop.
 export function PageHeader({
 	crumbs,
 	title,
@@ -11,11 +11,12 @@ export function PageHeader({
 	description,
 	action,
 	photo,
+	aside,
 }: PageHeaderProps) {
 	return (
 		<section className="bg-fundo-marca text-texto-inverso">
 			<div
-				className={`${container} pt-6 ${photo ? "grid gap-9 pb-16 lg:grid-cols-2 lg:items-center lg:pt-9" : "pb-12 lg:pb-14"}`}
+				className={`${container} pt-6 ${photo ? "grid gap-9 pb-16 lg:grid-cols-2 lg:items-center lg:pt-9" : aside ? "grid gap-9 pb-12 lg:grid-cols-[3fr_2fr] lg:items-center lg:pb-14" : "pb-12 lg:pb-14"}`}
 			>
 				<div>
 					<nav aria-label="Você está em">
@@ -57,6 +58,7 @@ export function PageHeader({
 					)}
 					{action && <div className="mt-6 flex flex-wrap gap-3">{action}</div>}
 				</div>
+				{aside}
 				{photo && (
 					<div className="relative">
 						{/* Decoration behind the photo: 46% x 52% of its size, like the Figma */}

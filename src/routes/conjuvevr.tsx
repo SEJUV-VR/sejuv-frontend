@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CouncilPage } from "@/pages/CouncilPage";
 
 export const Route = createFileRoute("/conjuvevr")({
-	component: RouteComponent,
+	component: CouncilPage,
 });
-
-function RouteComponent() {
-	return <div>Hello "/conjuvevr"!</div>;
-}

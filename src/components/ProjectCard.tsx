@@ -35,11 +35,11 @@ export function ProjectCard({
 				<dl className="flex flex-col gap-2 text-texto-corpo-15">
 					<div className="flex gap-3">
 						<dt className="w-25 shrink-0 font-semibold">Para quem</dt>
-						<dd>{audience}</dd>
+						<dd className="min-w-0 wrap-anywhere">{audience}</dd>
 					</div>
 					<div className="flex gap-3">
 						<dt className="w-25 shrink-0 font-semibold">Inscrições</dt>
-						<dd>{enrollment}</dd>
+						<dd className="min-w-0 wrap-anywhere">{enrollment}</dd>
 					</div>
 				</dl>
 				<Link
