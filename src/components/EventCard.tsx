@@ -30,26 +30,26 @@ export function EventCard({
 
 	return (
 		<article
-			className={`${cardClass} flex flex-col ${horizontal ? "lg:flex-row" : ""}`}
+			className={`${cardClass} flex flex-col ${horizontal ? "md:flex-row" : ""}`}
 		>
 			{horizontal && (
-				<div className="hidden w-28 shrink-0 flex-col items-center justify-center bg-fundo-marca text-texto-inverso lg:flex">
+				<div className="hidden w-28 shrink-0 flex-col items-center justify-center bg-fundo-marca text-texto-inverso md:flex">
 					<span className="font-titulo text-titulo-h2-40">{day}</span>
 					<span className="text-etiqueta-chip-13 uppercase">{month}</span>
 				</div>
 			)}
 
 			<div
-				className={`relative aspect-3/2 overflow-hidden bg-fundo-imagem ${horizontal ? "lg:aspect-auto lg:w-90 lg:shrink-0" : ""}`}
+				className={`relative aspect-3/2 overflow-hidden bg-fundo-imagem ${horizontal ? "md:aspect-auto md:w-50 md:shrink-0 lg:min-h-60 lg:w-90" : ""}`}
 			>
 				<img
 					src={image}
 					alt={imageAlt}
 					loading="lazy"
-					className="size-full object-cover"
+					className="absolute inset-0 size-full object-cover"
 				/>
 				<div
-					className={`absolute top-3.5 left-3.5 grid h-13 w-12.5 place-content-center rounded-campo bg-fundo-marca text-center text-texto-inverso ${horizontal ? "lg:hidden" : ""}`}
+					className={`absolute top-3.5 left-3.5 grid h-13 w-12.5 place-content-center rounded-campo bg-fundo-marca text-center text-texto-inverso ${horizontal ? "md:hidden" : ""}`}
 				>
 					<span className="font-titulo text-titulo-card-25 leading-none">
 						{day}
@@ -69,7 +69,7 @@ export function EventCard({
 						{title}
 					</h3>
 					<ul
-						className={`flex gap-2 text-texto-corpo-15 ${horizontal ? "flex-col lg:flex-row lg:flex-wrap lg:gap-x-6" : "flex-col"}`}
+						className={`flex gap-2 text-texto-corpo-15 ${horizontal ? "flex-col md:flex-row md:flex-wrap md:gap-x-6" : "flex-col"}`}
 					>
 						{meta.map(([icon, text]) => (
 							<li key={icon} className="flex items-center gap-2">

@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import battle from "@/assets/images/photos/battle.jpg";
 import capoeira from "@/assets/images/photos/capoeira.jpg";
 import aula from "@/assets/images/photos/class.jpg";
 import futsal from "@/assets/images/photos/futsal.jpg";
@@ -7,9 +6,7 @@ import hero from "@/assets/images/photos/hero.jpg";
 import destaque from "@/assets/images/photos/highlight.jpg";
 import race from "@/assets/images/photos/race.jpg";
 import roundTable from "@/assets/images/photos/round-table.jpg";
-import skate from "@/assets/images/photos/skate.jpg";
 import stage from "@/assets/images/photos/stage.jpg";
-import workshop from "@/assets/images/photos/workshop.jpg";
 import { Carousel } from "@/components/Carousel";
 import { EventCard } from "@/components/EventCard";
 import { Icon } from "@/components/Icon";
@@ -18,10 +15,10 @@ import { ProjectSummaryCard } from "@/components/ProjectSummaryCard";
 import { QuickAccessCard } from "@/components/QuickAccessCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { StatCard } from "@/components/StatCard";
+import { events } from "@/data/events";
 import { buttonClass } from "@/helpers/button";
 import { container } from "@/helpers/layout";
 import type {
-	EventCardProps,
 	NewsCardProps,
 	ProjectSummaryCardProps,
 	QuickAccessCardProps,
@@ -88,49 +85,6 @@ const quickAccess: QuickAccessCardProps[] = [
 		icon: "group",
 		tone: "teal",
 		link: { to: "/conjuvevr" },
-	},
-];
-
-const events: EventCardProps[] = [
-	{
-		title: "Torneio de skate",
-		day: "15",
-		month: "MAI",
-		theme: "sport",
-		themeLabel: "Esporte",
-		image: skate,
-		imageAlt: "Skatista fazendo manobra em pista coberta",
-		location: "Playground – Volta Redonda",
-		time: "9h às 12h",
-		registration: "Inscrição por formulário",
-		link: { to: "/agenda/$slug", params: { slug: "torneio-de-skate" } },
-	},
-	{
-		title: "Oficina de marketing",
-		day: "20",
-		month: "MAI",
-		theme: "education",
-		themeLabel: "Educação",
-		image: workshop,
-		imageAlt: "Jovens assistindo a uma palestra em sala ampla",
-		location: "CDL Volta Redonda",
-		time: "14h às 17h",
-		registration: "Entrada livre, sem inscrição",
-		linkLabel: "Ver detalhes",
-		link: { to: "/agenda/$slug", params: { slug: "oficina-de-marketing" } },
-	},
-	{
-		title: "Batalha de rima",
-		day: "25",
-		month: "MAI",
-		theme: "culture",
-		themeLabel: "Cultura",
-		image: battle,
-		imageAlt: "Público reunido em batalha de rima diante de um mural colorido",
-		location: "Biblioteca Municipal",
-		time: "18h às 22h",
-		registration: "Inscrição pelo link do evento",
-		link: { to: "/agenda/$slug", params: { slug: "batalha-de-rima" } },
 	},
 ];
 

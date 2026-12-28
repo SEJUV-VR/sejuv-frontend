@@ -90,7 +90,7 @@ function TopBar() {
 // Logo on the left, `children` (the Menu / Close button or the desktop nav) on the right.
 function BrandRow({ children }: { children: ReactNode }) {
 	return (
-		<div className="mx-auto flex h-17 w-full max-w-site items-center justify-between px-5 @3xl:h-18 @3xl:px-8 @5xl:h-19 @5xl:px-5">
+		<div className="mx-auto flex min-h-17 w-full max-w-site flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-2 @3xl:min-h-18 @3xl:px-8 @5xl:min-h-19 @5xl:px-5">
 			<Link
 				to="/"
 				aria-label="SEJUV Volta Redonda, página inicial"

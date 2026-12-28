@@ -141,7 +141,7 @@ export function AboutPage() {
 								className="flex gap-5 border-b border-borda-card py-5.5 first:pt-0 last:border-0 last:pb-0"
 							>
 								<IconBadge icon={icon} theme={theme} />
-								{/* wrap-anywhere: at 150% on a phone "empreendedorismo" is wider than the column */}
+								{/* wrap-anywhere: with A+ at the maximum on a phone "empreendedorismo" is wider than the column */}
 								<div className="wrap-anywhere">
 									<h3 className="text-titulo-card-22 text-texto-principal">
 										{title}

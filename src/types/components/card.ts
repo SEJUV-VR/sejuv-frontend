@@ -6,7 +6,7 @@ import type { IconBadgeProps, IconBadgeSize } from "@/types/components/icon";
 import type { TagTheme } from "@/types/components/tag";
 
 // vertical = grid on the home page, horizontal = list on the Agenda
-// (the horizontal card stacks like the vertical one below the lg breakpoint)
+// (the horizontal card stacks like the vertical one below the md breakpoint)
 export type EventCardLayout = "vertical" | "horizontal";
 
 export interface EventCardProps {

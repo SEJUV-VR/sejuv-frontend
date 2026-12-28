@@ -2,8 +2,8 @@ import type { AccessibilitySettings } from "@/types/accessibility";
 
 const STORAGE_KEY = "sejuv-accessibility";
 export const MIN_STEP = -1;
-export const MAX_STEP = 4;
-const STEP_PERCENT = 12.5; // 87.5% ... 150% of the browser's font size
+export const MAX_STEP = 3;
+const STEP_PERCENT = 10; // 90% ... 130% of the browser's font size
 
 export const clampStep = (step: number) =>
 	Math.min(MAX_STEP, Math.max(MIN_STEP, step));
